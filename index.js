@@ -364,7 +364,7 @@ function runStreaming(command, args, options = {}) {
   });
 }
 
-async function runPreCommit(cmdResult) {
+async function runPreCommit(cmdResult, runner = runStreaming) {
   if (cmdResult.type === 'skip') {
     console.log('[OK] 无需检查');
     return { failed: false, output: '' };
@@ -377,7 +377,7 @@ async function runPreCommit(cmdResult) {
     : ['-m', 'pre_commit', 'run', ...cmdResult.args.split(' ')];
   console.log(`> python ${sanitizeLogValue(runArgs.join(' '))}`);
 
-  const { status, error, output } = await runStreaming('python', runArgs, { cwd: process.cwd() });
+  const { status, error, output } = await runner('python', runArgs, { cwd: process.cwd() });
 
   const checkFailed = status !== 0;
   if (checkFailed) {
@@ -844,6 +844,7 @@ if (require.main === module) {
 
 module.exports = {
   run,
+  runPreCommit,
   collectScanReports,
   parsePreCommitLog,
   generateFallbackSarif,
