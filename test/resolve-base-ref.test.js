@@ -20,7 +20,7 @@ const path = require('path');
 const { test } = require('node:test');
 const { execFileSync } = require('child_process');
 
-const { resolveBaseRef } = require('../index');
+const { resolveBaseRef } = require('../src/index');
 
 /** 在指定目录执行 git 并返回 stdout。 */
 function git(cwd, args) {

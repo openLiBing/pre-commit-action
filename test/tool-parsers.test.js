@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { parseGitleaks, matchToolParser } = require("../tool-parsers");
+const { parseGitleaks, matchToolParser } = require("../src/tool-parsers");
 
 test("parseGitleaks 将 gitleaks 告警行解析为 SARIF 前置结构，并能按钩子 id 匹配解析器", () => {
   const findings = parseGitleaks([

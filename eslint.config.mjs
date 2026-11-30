@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint";
 
 export default [
   {
-    // 仅忽略 ncc 打包产物 dist/index.js 本身；根目录 index.js / tool-parsers.js 等源码必须纳入检查
+    // 仅忽略 ncc 打包产物 dist/index.js 本身；src/ 下的 index.js / tool-parsers.js 等源码必须纳入检查
     ignores: ["node_modules/**", "reports/**", "dist/index.js"],
   },
   js.configs.recommended,
