@@ -2,6 +2,13 @@
 
 安装 pre-commit 并对代码仓库执行钩子检查。支持 PR 增量检查和全量检查自动切换。检查结束后收集 SARIF 报告：优先使用用户提供（`sarif-file` / `report-dir`）的报告；工具未提供且插件支持日志解析时，自动解析 pre-commit 日志兜底生成 `<tool>.sarif`。报告文件通过 `sarif-files` output 输出，**上传与归档由 workflow 中的 openlibing-upload-sarif 完成**，本插件不做上传回调。
 
+## 更多文档
+
+- [pre-commit 落地指南](https://gitcode.com/openlibing/docs/blob/main/static-code-analysis/solutions/pre-commit/README.md)：本地安装、hooks 配置、告警屏蔽（baseline）、PR 门禁接入的完整落地步骤
+- [开源代码检查指南（总览）](https://gitcode.com/openlibing/docs/blob/main/static-code-analysis/README.md)：各语言检查工具选型、增量检查能力与告警抑制方式概览
+
+> 运行日志提示的「请查阅项目 README 的『更多文档』章节」即指本节。
+
 ## 工作模式
 
 | 触发事件                   | 检查方式                                    | 说明               |

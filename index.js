@@ -364,7 +364,7 @@ function runStreaming(command, args, options = {}) {
   });
 }
 
-async function runPreCommit(cmdResult) {
+async function runPreCommit(cmdResult, runner = runStreaming) {
   if (cmdResult.type === 'skip') {
     console.log('[OK] 无需检查');
     return { failed: false, output: '' };
@@ -377,7 +377,7 @@ async function runPreCommit(cmdResult) {
     : ['-m', 'pre_commit', 'run', ...cmdResult.args.split(' ')];
   console.log(`> python ${sanitizeLogValue(runArgs.join(' '))}`);
 
-  const { status, error, output } = await runStreaming('python', runArgs, { cwd: process.cwd() });
+  const { status, error, output } = await runner('python', runArgs, { cwd: process.cwd() });
 
   const checkFailed = status !== 0;
   if (checkFailed) {
@@ -392,7 +392,7 @@ async function runPreCommit(cmdResult) {
       console.log('[ERROR] pre-commit 执行失败（钩子安装或环境错误），任务按失败状态退出');
       console.log('[INFO] 请检查网络连通性、钩子仓库地址（建议 GitCode 镜像仓）、.pre-commit-config.yaml 配置后重试');
       console.log('      详细错误可查看 pre-commit 日志: ~/.cache/pre-commit/pre-commit.log');
-      console.log('\n[INFO] 如需了解更多 pre-commit 配置等信息，请查阅项目 README 或内部文档站点');
+      console.log('\n[INFO] 如需了解更多 pre-commit 配置等信息，请查阅项目 README 的「更多文档」章节');
       return { failed: true, output, failureType: 'install' };
     }
 
@@ -407,12 +407,12 @@ async function runPreCommit(cmdResult) {
     } else {
       console.log('   pre-commit run --all-files');
     }
-    console.log('\n[INFO] 如需了解更多告警屏蔽、pre-commit配置等信息，请查阅项目 README 或内部文档站点');
+    console.log('\n[INFO] 如需了解更多告警屏蔽、pre-commit配置等信息，请查阅项目 README 的「更多文档」章节');
     // 不在此退出：pre-commit 失败时扫描报告同样有价值，报告上传完成后由 run() 统一按失败状态退出
     return { failed: true, output, failureType: 'check' };
   }
   console.log('[OK] pre-commit 检查通过');
-  console.log('[INFO] 如需了解更多告警屏蔽、pre-commit配置等信息，请查阅项目 README 或内部文档站点');
+  console.log('[INFO] 如需了解更多告警屏蔽、pre-commit配置等信息，请查阅项目 README 的「更多文档」章节');
   return { failed: false, output, failureType: 'none' };
 }
 
@@ -844,6 +844,7 @@ if (require.main === module) {
 
 module.exports = {
   run,
+  runPreCommit,
   collectScanReports,
   parsePreCommitLog,
   generateFallbackSarif,
