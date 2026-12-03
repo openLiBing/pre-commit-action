@@ -13,7 +13,7 @@
 const assert = require('assert');
 const { test } = require('node:test');
 
-const { runPreCommit } = require('../index');
+const { runPreCommit } = require('../src/index');
 
 const MORE_DOCS_HINT = '请查阅项目 README 的「更多文档」章节';
 
